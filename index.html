@@ -111,7 +111,7 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:12px 0 14p
 .no-js .reveal{opacity:1;transform:none}
 
 /* ---------- hero ---------- */
-.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;min-height:calc(100vh - 68px)}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center;min-height:calc(100vh - 68px)}
 .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.8rem;color:var(--muted);
   padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 600%,transparent);animation:ping 2s infinite}
@@ -126,7 +126,7 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:12px 0 14p
 .stat .n{font-size:1.7rem;font-weight:700;font-family:var(--mono);line-height:1.1}
 .stat .l{font-size:.78rem;color:var(--muted);line-height:1.35;margin-top:4px}.stat .l b{color:var(--text);font-size:.9rem}
 
-.hero-visual{position:relative;justify-self:center;width:min(100%,420px)}
+.hero-visual{position:relative;justify-self:center;width:min(100%,320px)}
 .photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--border);box-shadow:var(--shadow)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg) 85%,transparent))}
@@ -134,14 +134,14 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:12px 0 14p
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 8s linear infinite;opacity:.8}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
-.term{position:absolute;left:-46px;bottom:-34px;width:min(330px,92%);border-radius:14px;overflow:hidden;
+.term{position:absolute;left:-120px;bottom:-56px;width:min(290px,100%);border-radius:14px;overflow:hidden;
   background:rgba(6,10,17,.92);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);font-family:var(--mono);font-size:.72rem;color:#cfe3f1}
 .term-bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
 .term-bar i{width:10px;height:10px;border-radius:50%;display:block}
 .term-bar span{margin-left:8px;color:#7b8a9c;font-size:.68rem}
-.term-body{padding:12px 14px;min-height:150px;white-space:pre;line-height:1.65}
+.term-body{padding:10px 12px;min-height:138px;white-space:pre;line-height:1.6;font-size:.66rem}
 .t-ok{color:#4ade80}.t-acc{color:#2dd4bf}.t-dim{color:#6b7a8d}.t-vio{color:#a5b4fc}
-.float-badge{position:absolute;top:24px;right:-30px;padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);
+.float-badge{position:absolute;top:18px;right:-64px;padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);
   backdrop-filter:blur(10px);font-size:.8rem;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px -16px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
 .float-badge b{display:block;font-size:.95rem}
 .float-badge small{color:var(--muted)}
@@ -242,13 +242,55 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:12px 0 14p
 .contact .cta{justify-content:center}
 .copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);padding:10px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;z-index:200;transition:.3s}
 .copy-toast.show{transform:translateX(-50%) translateY(0)}
+/* ---------- resume viewer (PDF.js, themed) ---------- */
+.rv{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:22px;
+  background:color-mix(in srgb,#02050b 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rv.open{display:flex;animation:rvIn .25s ease}
+@keyframes rvIn{from{opacity:0}to{opacity:1}}
+.rv-box{width:min(1000px,100%);height:min(94vh,1300px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:var(--bg2);border:1px solid var(--border);box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent);
+  animation:rvPop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes rvPop{from{transform:translateY(14px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.rv-box::before{content:"";height:3px;flex:none;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3))}
+.rv-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;
+  background:color-mix(in srgb,var(--bg2) 92%,var(--accent))}
+.rv-title{flex:1;min-width:150px;display:flex;align-items:center;gap:12px}
+.rv-title .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;flex:none;border:1px solid var(--border);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--accent-2) 28%,transparent))}
+.rv-title b{display:block;font-size:1rem;line-height:1.2}
+.rv-title small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.rv-zoom{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.rv-zoom button{width:32px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--text);cursor:pointer;font-size:1rem;font-family:inherit}
+.rv-zoom button:hover{background:var(--surface-2);color:var(--accent)}
+.rv-zoom span{font-family:var(--mono);font-size:.72rem;color:var(--muted);min-width:46px;text-align:center}
+.rv-bar .btn{padding:9px 14px;font-size:.88rem;border-radius:11px}
+.rv-close{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.05rem}
+.rv-close:hover{border-color:var(--border-strong);color:var(--accent)}
+.rv-stage{flex:1;overflow:auto;padding:34px 20px 48px;display:flex;flex-direction:column;align-items:center;gap:34px;
+  background:radial-gradient(60% 40% at 15% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),
+             radial-gradient(50% 40% at 90% 10%,color-mix(in srgb,var(--accent-2) 10%,transparent),transparent 70%),
+             linear-gradient(var(--border) 1px,transparent 1px) 0 0/40px 40px,
+             linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+.rv-page{position:relative;flex:none;border-radius:6px;background:#fff;line-height:0;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),0 34px 70px -28px rgba(0,0,0,.7)}
+.rv-page canvas{display:block;border-radius:6px}
+.rv-pno{position:absolute;top:-13px;right:16px;z-index:1;line-height:1.4;font-family:var(--mono);font-size:.66rem;padding:3px 10px;border-radius:999px;
+  background:var(--bg2);border:1px solid var(--border);color:var(--muted)}
+.rv-msg{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);text-align:center;padding:20px}
+.rv-spin{width:40px;height:40px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:rvSpin .8s linear infinite}
+@keyframes rvSpin{to{transform:rotate(360deg)}}
+.rv-frame{flex:1;width:100%;border:0;display:none;background:#525659}
+.rv.native .rv-stage,.rv.native .rv-zoom{display:none}.rv.native .rv-frame{display:block}
+body.rv-lock{overflow:hidden}
+@media (max-width:640px){.rv{padding:0}.rv-box{height:100%;border-radius:0}.rv-bar{padding:10px 12px;gap:8px}
+  .rv-bar .btn span,.rv-zoom,.rv-title small{display:none}.rv-stage{padding:26px 10px 36px;gap:28px}}
 footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--faint);font-size:.85rem;font-family:var(--mono)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:48px;gap:70px}
-  .hero-visual{width:min(100%,360px)}
+  .hero-visual{width:min(78%,280px)}
   .about{grid-template-columns:1fr}
   .impact,.research{grid-template-columns:1fr 1fr}
   .rcard.wide{grid-column:span 2}
@@ -317,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="sub reveal">Kubernetes, GPU &amp; AI infrastructure, GitOps and observability. I build platforms on bare metal and in the cloud, automate the path from commit to production, and keep it secure and observable.</p>
       <div class="cta reveal">
         <a class="btn btn-primary" href="#experience">See my work →</a>
-        <a class="btn btn-ghost" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" download="Vikrant_Mehrol_DevOps_Resume_2026.pdf">⬇ Download Resume</a>
+        <a class="btn btn-ghost" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" target="_blank" rel="noopener" data-resume>📄 View Resume</a>
       </div>
       <div class="stats reveal">
         <div class="stat"><div class="n">☸</div><div class="l"><b>Kubernetes</b><br>bare metal &amp; cloud</div></div>
@@ -588,7 +630,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p>I'm happy to talk about Kubernetes, GPU infrastructure, DevOps roles or interesting infrastructure problems.</p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:vikasmehra759@gmail.com">✉ vikasmehra759@gmail.com</a>
-        <a class="btn btn-ghost" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" download="Vikrant_Mehrol_DevOps_Resume_2026.pdf">⬇ Resume (PDF)</a>
+        <a class="btn btn-ghost" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" target="_blank" rel="noopener" data-resume>📄 View Resume</a>
         <button class="btn btn-ghost" id="copyMail" type="button" style="cursor:pointer;font-family:inherit">⧉ Copy email</button>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/vikrant-mehrol-1a92b4111/" target="_blank" rel="noopener">in LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/mehrol" target="_blank" rel="noopener">⌥ GitHub</a>
@@ -604,7 +646,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </footer>
 <div class="copy-toast" id="toast">Email copied ✓</div>
-
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvTitle" aria-hidden="true">
+  <div class="rv-box">
+    <div class="rv-bar">
+      <div class="rv-title"><span class="ico">📄</span><div><b id="rvTitle">Resume</b><small id="rvMeta">Vikrant Mehrol · PDF</small></div></div>
+      <div class="rv-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="rvOut" aria-label="Zoom out">−</button><span id="rvPct">Fit</span><button type="button" id="rvIn" aria-label="Zoom in">+</button><button type="button" id="rvFit" aria-label="Fit to width" title="Fit to width">⤢</button>
+      </div>
+      <a class="btn btn-primary" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" download="Vikrant_Mehrol_DevOps_Resume_2026.pdf">⬇ <span>Download</span></a>
+      <a class="btn btn-ghost" href="Vikrant_Mehrol_DevOps_Resume_2026.pdf" target="_blank" rel="noopener" title="Open in new tab">↗ <span>Open</span></a>
+      <button class="rv-close" id="rvClose" type="button" aria-label="Close resume">✕</button>
+    </div>
+    <div class="rv-stage" id="rvStage" tabindex="0"><div class="rv-msg"><div class="rv-spin"></div>Loading resume…</div></div>
+    <iframe class="rv-frame" id="rvFrame" title="Vikrant Mehrol resume"></iframe>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
@@ -717,6 +773,73 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   $$(".proj").forEach(function(c){
     c.addEventListener("pointermove",function(e){ var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px") });
   });
+
+  /* resume viewer: renders the PDF with PDF.js inside a themed dialog */
+  var RV_PDF="Vikrant_Mehrol_DevOps_Resume_2026.pdf", PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+      PDFJS_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  var rv=$("#rv"), rvStage=$("#rvStage"), rvFrame=$("#rvFrame"), lastFocus=null;
+  var pdfDoc=null, rvZoom=0, rvFit=1, rvToken=0, rvRendered=false;
+  function loadScript(src){ return new Promise(function(res,rej){ var sc=document.createElement("script"); sc.src=src; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc) }) }
+  function ensurePdf(){
+    if(pdfDoc) return Promise.resolve(pdfDoc);
+    return (window.pdfjsLib ? Promise.resolve() : loadScript(PDFJS)).then(function(){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+      return window.pdfjsLib.getDocument(RV_PDF).promise;
+    }).then(function(d){ pdfDoc=d; $("#rvMeta").textContent="Vikrant Mehrol · "+d.numPages+" pages · PDF"; return d });
+  }
+  function renderResume(){
+    var token=++rvToken;
+    return ensurePdf().then(function(doc){
+      var avail=Math.max(260, rvStage.clientWidth-(innerWidth<640?20:48));
+      var dpr=Math.min(window.devicePixelRatio||1,2.5), pages=[], chain=Promise.resolve();
+      for(var n=1;n<=doc.numPages;n++)(function(n){
+        chain=chain.then(function(){ return doc.getPage(n) }).then(function(page){
+          if(token!==rvToken) throw "stale";
+          var base=page.getViewport({scale:1});
+          if(n===1) rvFit=Math.min(avail,860)/base.width;
+          var vp=page.getViewport({scale:(rvZoom||rvFit)*dpr});
+          var c=document.createElement("canvas"); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+          c.style.width=Math.floor(vp.width/dpr)+"px"; c.style.height=Math.floor(vp.height/dpr)+"px";
+          c.setAttribute("aria-label","Resume page "+n);
+          return page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise.then(function(){
+            var w=document.createElement("div"); w.className="rv-page";
+            w.innerHTML='<span class="rv-pno">Page '+n+' / '+doc.numPages+'</span>'; w.appendChild(c); pages.push(w);
+          });
+        });
+      })(n);
+      return chain.then(function(){
+        if(token!==rvToken) return;
+        rvStage.innerHTML=""; pages.forEach(function(w){ rvStage.appendChild(w) });
+        $("#rvPct").textContent=rvZoom ? Math.round(rvZoom/rvFit*100)+"%" : "Fit";
+        rvRendered=true;
+      });
+    }).catch(function(err){
+      if(err==="stale") return;
+      /* PDF.js unavailable: fall back to the browser's own viewer, or plain links */
+      var canInline=("pdfViewerEnabled" in navigator) ? navigator.pdfViewerEnabled : !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if(canInline){ rv.classList.add("native"); rvFrame.src=RV_PDF+"#navpanes=0&view=FitH" }
+      else rvStage.innerHTML='<div class="rv-msg"><div style="font-size:2.2rem">📄</div>Preview isn\'t available here.<div class="cta" style="justify-content:center"><a class="btn btn-primary" href="'+RV_PDF+'" target="_blank" rel="noopener">Open resume</a><a class="btn btn-ghost" href="'+RV_PDF+'" download>⬇ Download</a></div></div>';
+    });
+  }
+  function openResume(e){
+    if(e) e.preventDefault(); lastFocus=document.activeElement;
+    rv.classList.add("open"); rv.setAttribute("aria-hidden","false"); document.body.classList.add("rv-lock");
+    $("#rvClose").focus();
+    if(!rvRendered) renderResume();
+  }
+  function closeResume(){
+    rv.classList.remove("open"); rv.setAttribute("aria-hidden","true"); document.body.classList.remove("rv-lock");
+    if(lastFocus) lastFocus.focus();
+  }
+  $$("[data-resume]").forEach(function(a){ a.addEventListener("click", openResume) });
+  $("#rvClose").addEventListener("click", closeResume);
+  $("#rvIn").addEventListener("click", function(){ rvZoom=Math.min((rvZoom||rvFit)*1.2, rvFit*3); renderResume() });
+  $("#rvOut").addEventListener("click", function(){ rvZoom=Math.max((rvZoom||rvFit)/1.2, rvFit*.5); renderResume() });
+  $("#rvFit").addEventListener("click", function(){ rvZoom=0; renderResume() });
+  rv.addEventListener("click", function(e){ if(e.target===rv) closeResume() });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && rv.classList.contains("open")) closeResume() });
+  var rvResize; addEventListener("resize", function(){ if(!rv.classList.contains("open")||rvZoom) return; clearTimeout(rvResize); rvResize=setTimeout(renderResume,200) });
+  if(location.hash==="#resume") openResume();
 
   /* copy email */
   $("#copyMail").addEventListener("click",function(){
