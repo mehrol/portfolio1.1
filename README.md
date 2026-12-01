@@ -2,8 +2,8 @@
 Animated DevOps Portfolio - Vikrant
 
 How to use:
-- unzip the folder and open index.html in a browser (internet connection required for CDN scripts: tsparticles and AOS).
-- Replace assets/profile.png with your final image if needed.
+- unzip the folder and open index.html in a browser (no external scripts; only Google Fonts are loaded).
+- Profile photo: assets/profile.webp + assets/profile.jpg (resized from assets/profile.png).
 - Replace CV.pdf with your real CV file.
 
 Notes:
